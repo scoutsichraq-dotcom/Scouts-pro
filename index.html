@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scouts Pro - إدارة الأعضاء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..900&display=swap" rel="stylesheet" crossorigin="anonymous">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Cairo', 'sans-serif'],
+            },
+            colors: {
+              violet: {
+                50: '#f5f3ff',
+                100: '#ede9fe',
+                200: '#ddd6fe',
+                300: '#c4b5fd',
+                400: '#a78bfa',
+                500: '#8b5cf6',
+                600: '#7c3aed',
+                700: '#6d28d9',
+                800: '#5b21b6',
+                900: '#4c1d95',
+                950: '#2e1065',
+              },
+              zinc: {
+                950: '#09090b',
+              }
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'particle-float': 'particleFloat 10s ease-in-out infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+              'slide-in-right': 'slideInRight 0.4s ease-out forwards',
+              'fade-in': 'fadeIn 0.3s ease-out forwards',
+              'slide-up': 'slideUp 0.4s ease-out forwards',
+              'glow': 'glow 3s ease-in-out infinite alternate',
+              'shimmer': 'shimmer 3s linear infinite',
+              'spin-slow': 'spin 8s linear infinite',
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'gradient-x': 'gradient-x 15s ease infinite',
+              'bounce-slow': 'bounce 3s infinite',
+            },
+            keyframes: {
+              'gradient-x': {
+                '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+              },
+              shimmer: {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(100%)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              particleFloat: {
+                '0%, 100%': { transform: 'translate(0, 0) scale(1)', opacity: '0.3' },
+                '25%': { transform: 'translate(10px, -20px) scale(1.2)', opacity: '0.6' },
+                '50%': { transform: 'translate(-10px, -40px) scale(0.8)', opacity: '0.4' },
+                '75%': { transform: 'translate(15px, -60px) scale(1.1)', opacity: '0.7' },
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              slideInRight: {
+                '0%': { opacity: '0', transform: 'translateX(20px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(100%)' },
+                '100%': { transform: 'translateY(0)' },
+              },
+              glow: {
+                '0%': { boxShadow: '0 0 15px rgba(139, 92, 246, 0.1)' },
+                '100%': { boxShadow: '0 0 25px rgba(139, 92, 246, 0.3)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Advanced Global Styles */
+      :root {
+        --primary: #8b5cf6;
+        --secondary: #d946ef;
+        --bg-dark: #09090b;
+        
+        --bg-gradient: radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                       radial-gradient(circle at 100% 100%, rgba(217, 70, 239, 0.1) 0%, transparent 50%),
+                       radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        background-image: var(--bg-gradient);
+        background-attachment: fixed;
+        background-size: cover;
+        min-height: 100vh;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(139, 92, 246, 0.2);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(139, 92, 246, 0.4);
+      }
+
+      /* Glassmorphism Utilities */
+      .glass-panel {
+        background: rgba(18, 18, 21, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      .glass-card {
+        background: rgba(24, 24, 27, 0.4);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .glass-card:hover {
+        background: rgba(24, 24, 27, 0.6);
+        border-color: rgba(139, 92, 246, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+      }
+
+      .glass-input {
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        color: #fff;
+        transition: all 0.2s ease;
+      }
+      
+      .glass-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        background: rgba(0, 0, 0, 0.4);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1);
+      }
+
+      /* Typography refinements */
+      h1, h2, h3, h4, h5, h6 {
+        letter-spacing: -0.02em;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 640px) {
+        .glass-panel {
+          backdrop-filter: blur(8px);
+        }
+      }
+      @media print {
+        @page {
+          size: A4;
+          margin: 2cm;
+        }
+        body {
+          background: white !important;
+          color: black !important;
+        }
+        .glass-panel, .glass-card {
+          background: white !important;
+          border: 1px solid #e5e7eb !important;
+          box-shadow: none !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+        table {
+          width: 100% !important;
+          border-collapse: collapse !important;
+        }
+        th, td {
+          border: 1px solid #e5e7eb !important;
+          padding: 8px !important;
+          color: black !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "react-qr-code": "https://esm.sh/react-qr-code@^2.0.15?external=react,react-dom",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.1"
+  }
+}
+</script>
+</head>
+  <body class="text-zinc-100 font-sans antialiased overflow-hidden selection:bg-violet-500/30 selection:text-violet-200">
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>
